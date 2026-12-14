@@ -1,0 +1,151 @@
+[
+  {
+    "id": "mafioso",
+    "group": "dotnet",
+    "title": "Mafioso",
+    "status": "In progress",
+    "year": "2026",
+    "stack": [
+      "ASP.NET Core MVC",
+      "SignalR",
+      "Dependency injection"
+    ],
+    "summary": "A multiplayer Mafia game played in rooms. One player creates a room, shares the code, and everyone watches the table fill up live.",
+    "points": [
+      "A SignalR hub adds each connection to the room's group and pushes the player list to everyone as people join.",
+      "Mafia, detective, doctor and lawyer roles, with the server checking room capacity and role counts before a game starts.",
+      "Room state kept in memory behind a service, registered through built-in dependency injection."
+    ],
+    "repo": "https://github.com/Jimmybasha/Mafioso",
+    "live": "https://mafioso-6kxd.onrender.com/"
+  },
+  {
+    "id": "cookie-store",
+    "group": "dotnet",
+    "title": "Crumbella",
+    "status": "",
+    "year": "2025",
+    "stack": [
+      "ASP.NET MVC",
+      ".NET Framework",
+      "Dependency injection",
+      "Gmail service"
+    ],
+    "summary": "Crumbella, an e-commerce website for a cookie shop, with product browsing, detail pages and a full register and login flow.",
+    "points": [
+      "Application services organised behind interfaces and resolved with dependency injection.",
+      "A Gmail service that emails the customer an order summary when they place an order.",
+      "No payment gateway by design: the order flow stops at the confirmation email."
+    ],
+    "repo": "https://github.com/Jimmybasha/Crumbella",
+    "live": "https://crumbella.onrender.com/"
+  },
+  {
+    "id": "crud",
+    "group": "dotnet",
+    "title": "CRUD Application",
+    "status": "",
+    "year": "2024",
+    "stack": [
+      "ASP.NET MVC",
+      "Entity Framework",
+      "SQL Server",
+      "Repository and Unit of Work"
+    ],
+    "summary": "A records application for departments and employees, built to practise the patterns I want to keep using.",
+    "points": [
+      "Entity Framework Code First models with fluent configuration and migrations.",
+      "Generic repository and Unit of Work behind interfaces, injected into the MVC layer.",
+      "LINQ queries and validation, with authentication and role-based authorization on top."
+    ],
+    "repo": "https://github.com/Jimmybasha/Company-Project",
+    "live": ""
+  },
+  {
+    "id": "lingonerds",
+    "group": "flutter",
+    "title": "LingoNerds",
+    "status": "",
+    "year": "2025",
+    "stack": [
+      "Flutter",
+      "Firebase",
+      "Supabase",
+      "Gemini API",
+      "FluentMe"
+    ],
+    "summary": "An English learning app with an AI chat partner, grammar and vocabulary exercises, level exams and a pronunciation coach.",
+    "points": [
+      "Chat and voice analysis sit in two repos: the Gemini conversation in one, the recording and word-level pronunciation feedback in the other.",
+      "Accounts and progress in Firebase Auth and Firestore, comprehension texts and recordings in Supabase."
+    ],
+    "repo": "https://github.com/Jimmybasha/geminiteacher",
+    "repos": [
+      {
+        "label": "Chat",
+        "url": "https://github.com/Jimmybasha/geminiteacher"
+      },
+      {
+        "label": "Pronunciation",
+        "url": "https://github.com/Jimmybasha/pronunciation_and_audio_correction"
+      }
+    ],
+    "live": ""
+  },
+  {
+    "id": "online-exam",
+    "group": "flutter",
+    "title": "Online Exam App",
+    "status": "",
+    "year": "2025",
+    "stack": [
+      "Flutter",
+      "Clean architecture",
+      "MVVM",
+      "Dio"
+    ],
+    "summary": "An exam app with exam lists, details, timed questions, progress tracking and score screens.",
+    "points": [
+      "Features split into data, domain and presentation layers, with use cases and repository abstractions.",
+      "Dio interceptors for requests, and network and server errors mapped to readable messages through Either results."
+    ],
+    "repo": "https://github.com/Jimmybasha/Online_Exam",
+    "live": ""
+  },
+  {
+    "id": "todo",
+    "group": "flutter",
+    "title": "ToDo App",
+    "status": "",
+    "year": "2024",
+    "stack": [
+      "Flutter",
+      "Firebase Auth",
+      "Cloud Firestore"
+    ],
+    "summary": "A task manager with accounts, priority tags and deadlines, kept in sync across devices.",
+    "points": [
+      "Firebase Authentication and Cloud Firestore handle accounts and sync."
+    ],
+    "repo": "https://github.com/Jimmybasha/To-do-App",
+    "live": "https://todo-app-4564d.web.app/#home"
+  },
+  {
+    "id": "islamy",
+    "group": "flutter",
+    "title": "Islamy",
+    "status": "",
+    "year": "2024",
+    "stack": [
+      "Flutter",
+      "Offline",
+      "Audio"
+    ],
+    "summary": "An offline app for Quran, Hadith, Tasbeeh and radio, reading everything from local JSON and text assets.",
+    "points": [
+      "Audio playback and asynchronous loading in a modular Flutter structure."
+    ],
+    "repo": "https://github.com/Jimmybasha/islamiapp",
+    "live": ""
+  }
+]
