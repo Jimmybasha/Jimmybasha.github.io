@@ -1,6 +1,6 @@
-// Renders the project list from projects.json.
+// Renders the project cards from projects.json.
 // The admin page edits that file; this script only reads it.
-// If the fetch fails, a plain list of the repositories is shown instead.
+// Live projects get a lazy iframe of the real site inside the card.
 
 (function () {
   var fallback = [
@@ -12,7 +12,10 @@
     { title: 'Islamy', repo: 'https://github.com/Jimmybasha/islamiapp' }
   ];
 
-  var groups = { dotnet: document.getElementById('work-dotnet'), flutter: document.getElementById('work-flutter') };
+  var groups = {
+    dotnet: document.getElementById('cards-dotnet'),
+    flutter: document.getElementById('cards-flutter')
+  };
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -21,8 +24,8 @@
     return node;
   }
 
-  function link(label, url, extraClass) {
-    var a = el('a', extraClass || 'entry-link');
+  function link(label, url) {
+    var a = el('a', 'card-link');
     a.href = url;
     a.appendChild(document.createTextNode(label));
     var arrow = el('span', 'arrow', '\u2197');
@@ -31,42 +34,67 @@
     return a;
   }
 
-  function renderEntry(project, index) {
-    var entry = el('article', 'entry');
+  function preview(project) {
+    var wrap = el('div', 'preview');
 
-    var num = el('div', 'entry-index', String(index).padStart(2, '0'));
-    num.setAttribute('aria-hidden', 'true');
+    var label = el('span', 'preview-label');
+    label.appendChild(el('span', 'preview-dot'));
+    label.appendChild(document.createTextNode('Live'));
+    wrap.appendChild(label);
 
-    var body = el('div', 'entry-body');
+    var frame = document.createElement('iframe');
+    frame.src = project.live;
+    frame.loading = 'lazy';
+    frame.title = 'Live preview of ' + project.title;
+    frame.setAttribute('scrolling', 'no');
+    frame.setAttribute('tabindex', '-1');
+    frame.setAttribute('referrerpolicy', 'no-referrer');
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms');
+    wrap.appendChild(frame);
 
-    var top = el('div', 'entry-top');
-    top.appendChild(el('h4', 'entry-title', project.title));
-    if (project.status) top.appendChild(el('span', 'entry-status', project.status));
+    var open = el('a', 'preview-open', 'Open live site \u2197');
+    open.href = project.live;
+    open.setAttribute('aria-label', 'Open the live site for ' + project.title);
+    wrap.appendChild(open);
+
+    return wrap;
+  }
+
+  function card(project) {
+    var node = el('article', 'card');
+
+    if (project.live) node.appendChild(preview(project));
+
+    var body = el('div', 'card-body');
+
+    var top = el('div', 'card-top');
+    top.appendChild(el('h4', 'card-title', project.title));
+    if (project.status) top.appendChild(el('span', 'chip', project.status));
     body.appendChild(top);
 
     if (project.stack && project.stack.length) {
-      var meta = el('p', 'entry-meta');
+      var meta = el('p', 'card-meta');
       project.stack.forEach(function (item) {
         meta.appendChild(el('span', null, item));
       });
       body.appendChild(meta);
     }
 
-    if (project.summary) body.appendChild(el('p', 'entry-summary', project.summary));
+    if (project.summary) body.appendChild(el('p', 'card-summary', project.summary));
 
     if (project.points && project.points.length) {
-      var points = el('ul', 'entry-points');
+      var points = el('ul', 'card-points');
       project.points.forEach(function (point) {
         points.appendChild(el('li', null, point));
       });
       body.appendChild(points);
     }
 
-    var links = el('ul', 'entry-links');
-    var repoLinks = project.repos && project.repos.length
+    var links = el('ul', 'card-links');
+    var repos = project.repos && project.repos.length
       ? project.repos
       : (project.repo ? [{ label: 'Repository', url: project.repo }] : []);
-    repoLinks.forEach(function (item) {
+    repos.forEach(function (item) {
       var li = el('li');
       li.appendChild(link(item.label, item.url));
       links.appendChild(li);
@@ -78,9 +106,8 @@
     }
     if (links.children.length) body.appendChild(links);
 
-    entry.appendChild(num);
-    entry.appendChild(body);
-    return entry;
+    node.appendChild(body);
+    return node;
   }
 
   function render(projects) {
@@ -88,14 +115,10 @@
       if (groups[key]) groups[key].textContent = '';
     });
 
-    var counters = { dotnet: 0, flutter: 0 };
-
     projects.forEach(function (project) {
       if (project.visible === false) return;
       var target = groups[project.group] || groups.dotnet;
-      if (!target) return;
-      counters[project.group] = (counters[project.group] || 0) + 1;
-      target.appendChild(renderEntry(project, counters[project.group]));
+      if (target) target.appendChild(card(project));
     });
   }
 
