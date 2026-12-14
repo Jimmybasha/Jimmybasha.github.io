@@ -3,15 +3,6 @@
 // Live projects get a lazy iframe of the real site inside the card.
 
 (function () {
-  var fallback = [
-    { title: 'Mafioso', repo: 'https://github.com/Jimmybasha/Mafioso' },
-    { title: 'CRUD Application', repo: 'https://github.com/Jimmybasha/Company-Project' },
-    { title: 'LingoNerds', repo: 'https://github.com/Jimmybasha/geminiteacher' },
-    { title: 'Online Exam App', repo: 'https://github.com/Jimmybasha/Online_Exam' },
-    { title: 'ToDo App', repo: 'https://github.com/Jimmybasha/To-do-App' },
-    { title: 'Islamy', repo: 'https://github.com/Jimmybasha/islamiapp' }
-  ];
-
   var groups = {
     dotnet: document.getElementById('cards-dotnet'),
     flutter: document.getElementById('cards-flutter')
@@ -122,14 +113,9 @@
     });
   }
 
-  function renderFallback() {
-    render(fallback.map(function (item) {
-      return { title: item.title, group: 'dotnet', repo: item.repo, stack: [] };
-    }));
-  }
-
+  // The cards are already in the HTML. If the fetch fails, or scripting is off,
+  // the page keeps the static list and nothing is lost.
   if (!window.fetch) {
-    renderFallback();
     return;
   }
 
@@ -143,6 +129,6 @@
       render(data);
     })
     .catch(function () {
-      renderFallback();
+      /* keep the static cards already in the page */
     });
 })();

@@ -133,13 +133,108 @@
           <h3 class="group-label">.NET</h3>
           <span class="group-rule" aria-hidden="true"></span>
         </div>
-        <div class="cards" id="cards-dotnet"></div>
+        <div class="cards" id="cards-dotnet">
+<article class="card">
+  <div class="preview">
+    <span class="preview-label"><span class="preview-dot"></span>Live</span>
+    <iframe src="https://mafioso-6kxd.onrender.com/" loading="lazy" title="Live preview of Mafioso" scrolling="no" tabindex="-1" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+    <a class="preview-open" href="https://mafioso-6kxd.onrender.com/" aria-label="Open the live site for Mafioso">Open live site ↗</a>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+    <h4 class="card-title">Mafioso</h4>
+    <span class="chip">In progress</span>
+    </div>
+    <p class="card-meta"><span>ASP.NET Core MVC</span><span>SignalR</span><span>Dependency injection</span></p>
+    <p class="card-summary">A multiplayer Mafia game played in rooms. One player creates a room, shares the code, and everyone watches the table fill up live.</p>
+    <ul class="card-points"><li>A SignalR hub adds each connection to the room&#x27;s group and pushes the player list to everyone as people join.</li><li>Mafia, detective, doctor and lawyer roles, with the server checking room capacity and role counts before a game starts.</li><li>Room state kept in memory behind a service, registered through built-in dependency injection.</li></ul>
+    <ul class="card-links"><li><a class="card-link" href="https://github.com/Jimmybasha/Mafioso">Repository<span class="arrow" aria-hidden="true">↗</span></a></li><li><a class="card-link" href="https://mafioso-6kxd.onrender.com/">Live site<span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+  </div>
+</article>
+<article class="card">
+  <div class="preview">
+    <span class="preview-label"><span class="preview-dot"></span>Live</span>
+    <iframe src="https://crumbella.onrender.com/" loading="lazy" title="Live preview of Crumbella" scrolling="no" tabindex="-1" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+    <a class="preview-open" href="https://crumbella.onrender.com/" aria-label="Open the live site for Crumbella">Open live site ↗</a>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+    <h4 class="card-title">Crumbella</h4>
+    </div>
+    <p class="card-meta"><span>ASP.NET MVC</span><span>.NET Framework</span><span>Dependency injection</span><span>Gmail service</span></p>
+    <p class="card-summary">Crumbella, an e-commerce website for a cookie shop, with product browsing, detail pages and a full register and login flow.</p>
+    <ul class="card-points"><li>Application services organised behind interfaces and resolved with dependency injection.</li><li>A Gmail service that emails the customer an order summary when they place an order.</li><li>No payment gateway by design: the order flow stops at the confirmation email.</li></ul>
+    <ul class="card-links"><li><a class="card-link" href="https://github.com/Jimmybasha/Crumbella">Repository<span class="arrow" aria-hidden="true">↗</span></a></li><li><a class="card-link" href="https://crumbella.onrender.com/">Live site<span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+  </div>
+</article>
+<article class="card">
+  <div class="card-body">
+    <div class="card-top">
+    <h4 class="card-title">CRUD Application</h4>
+    </div>
+    <p class="card-meta"><span>ASP.NET MVC</span><span>Entity Framework</span><span>SQL Server</span><span>Repository and Unit of Work</span></p>
+    <p class="card-summary">A records application for departments and employees, built to practise the patterns I want to keep using.</p>
+    <ul class="card-points"><li>Entity Framework Code First models with fluent configuration and migrations.</li><li>Generic repository and Unit of Work behind interfaces, injected into the MVC layer.</li><li>LINQ queries and validation, with authentication and role-based authorization on top.</li></ul>
+    <ul class="card-links"><li><a class="card-link" href="https://github.com/Jimmybasha/Company-Project">Repository<span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+  </div>
+</article>
+        </div>
 
         <div class="group-head">
           <h3 class="group-label">Flutter</h3>
           <span class="group-rule" aria-hidden="true"></span>
         </div>
-        <div class="cards" id="cards-flutter"></div>
+        <div class="cards" id="cards-flutter">
+<article class="card">
+  <div class="card-body">
+    <div class="card-top">
+    <h4 class="card-title">LingoNerds</h4>
+    </div>
+    <p class="card-meta"><span>Flutter</span><span>Firebase</span><span>Supabase</span><span>Gemini API</span><span>FluentMe</span></p>
+    <p class="card-summary">An English learning app with an AI chat partner, grammar and vocabulary exercises, level exams and a pronunciation coach.</p>
+    <ul class="card-points"><li>Chat and voice analysis sit in two repos: the Gemini conversation in one, the recording and word-level pronunciation feedback in the other.</li><li>Accounts and progress in Firebase Auth and Firestore, comprehension texts and recordings in Supabase.</li></ul>
+    <ul class="card-links"><li><a class="card-link" href="https://github.com/Jimmybasha/geminiteacher">Chat<span class="arrow" aria-hidden="true">↗</span></a></li><li><a class="card-link" href="https://github.com/Jimmybasha/pronunciation_and_audio_correction">Pronunciation<span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+  </div>
+</article>
+<article class="card">
+  <div class="card-body">
+    <div class="card-top">
+    <h4 class="card-title">Online Exam App</h4>
+    </div>
+    <p class="card-meta"><span>Flutter</span><span>Clean architecture</span><span>MVVM</span><span>Dio</span></p>
+    <p class="card-summary">An exam app with exam lists, details, timed questions, progress tracking and score screens.</p>
+    <ul class="card-points"><li>Features split into data, domain and presentation layers, with use cases and repository abstractions.</li><li>Dio interceptors for requests, and network and server errors mapped to readable messages through Either results.</li></ul>
+    <ul class="card-links"><li><a class="card-link" href="https://github.com/Jimmybasha/Online_Exam">Repository<span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+  </div>
+</article>
+<article class="card">
+  <div class="preview">
+    <span class="preview-label"><span class="preview-dot"></span>Live</span>
+    <iframe src="https://todo-app-4564d.web.app/#home" loading="lazy" title="Live preview of ToDo App" scrolling="no" tabindex="-1" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+    <a class="preview-open" href="https://todo-app-4564d.web.app/#home" aria-label="Open the live site for ToDo App">Open live site ↗</a>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+    <h4 class="card-title">ToDo App</h4>
+    </div>
+    <p class="card-meta"><span>Flutter</span><span>Firebase Auth</span><span>Cloud Firestore</span></p>
+    <p class="card-summary">A task manager with accounts, priority tags and deadlines, kept in sync across devices.</p>
+    <ul class="card-points"><li>Firebase Authentication and Cloud Firestore handle accounts and sync.</li></ul>
+    <ul class="card-links"><li><a class="card-link" href="https://github.com/Jimmybasha/To-do-App">Repository<span class="arrow" aria-hidden="true">↗</span></a></li><li><a class="card-link" href="https://todo-app-4564d.web.app/#home">Live site<span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+  </div>
+</article>
+<article class="card">
+  <div class="card-body">
+    <div class="card-top">
+    <h4 class="card-title">Islamy</h4>
+    </div>
+    <p class="card-meta"><span>Flutter</span><span>Offline</span><span>Audio</span></p>
+    <p class="card-summary">An offline app for Quran, Hadith, Tasbeeh and radio, reading everything from local JSON and text assets.</p>
+    <ul class="card-points"><li>Audio playback and asynchronous loading in a modular Flutter structure.</li></ul>
+    <ul class="card-links"><li><a class="card-link" href="https://github.com/Jimmybasha/islamiapp">Repository<span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+  </div>
+</article>
+        </div>
 
         <noscript>
           <p class="prose">The project list is loaded with a small script. With scripting off, the repositories are still here:
